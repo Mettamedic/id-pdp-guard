@@ -947,7 +947,7 @@ mod tests {
         assert_eq!(normalize_key("birth-date"), "birth_date");
         assert_eq!(normalize_key("KTPAlamatBerbeda"), "ktp_alamat_berbeda");
 
-        // Built-in PascalCase + SIMRS Khanza keys work out of the box
+        // Built-in PascalCase and common Indonesian SIMRS keys work out of the box
         let mut default_vault = PseudonymVault::new();
         let legacy_json = json!({
             "NamaPasien": "Rina Kartika",

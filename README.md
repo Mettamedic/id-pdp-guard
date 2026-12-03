@@ -22,7 +22,7 @@ Under **UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)** (Pasal 
 - **Zero ML / Zero GPU / Zero Network:** Pure Rust (`#![forbid(unsafe_code)]`), only depends on `serde` and `serde_json`.
 - **Kemendagri-Aware NIK Validation:** Validates 16-digit Indonesian NIK against official Kemendagri province codes and birth-date segments (`DD` 01–31 male / 41–71 female, `MM` 01–12), preventing false positives on timestamps (`2026...`) or SNOMED CT codes.
 - **3-Layer Hybrid Architecture:**
-  - **Layer 1 (Structured JSON + Labeled Context):** Automatic `camelCase` / `PascalCase` / `kebab-case` -> `snake_case` normalization, built-in Indonesian SIMRS/RME keys (including SIMRS Khanza & standard FHIR/RME fields), plus catalog-awareness so `{ "kode": "J06.9", "nama": "Acute upper respiratory infection" }` is never mistaken for a patient name.
+  - **Layer 1 (Structured JSON + Labeled Context):** Automatic `camelCase` / `PascalCase` / `kebab-case` -> `snake_case` normalization, built-in Indonesian SIMRS/RME keys (covering common hospital, clinic, and standard FHIR/RME schemas), plus catalog-awareness so `{ "kode": "J06.9", "nama": "Acute upper respiratory infection" }` is never mistaken for a patient name.
   - **Layer 2 (Context-Cued Generic Scanner):** Format-agnostic scanner for multi-vendor Indonesian number sequences (`NRM`, `No. RM`, `No. Reg`, `No. Bukti`, `BPJS`, `Paspor`, `KITAS`).
   - **Layer 3 (Extensible Vendor `GuardConfig`):** Register custom JSON keys, custom labels, and custom number-sequence prefixes per hospital/clinic without forking.
 
