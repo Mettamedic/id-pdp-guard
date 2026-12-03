@@ -1,0 +1,15 @@
+[package]
+name = "id-pdp-guard"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Zero-ML reversible PII pseudonymization and de-identification for Indonesian healthcare (UU PDP No. 27/2022 & PMK No. 24/2022 RME) before LLM inference."
+repository = "https://github.com/Mettamedic/id-pdp-guard"
+homepage = "https://github.com/Mettamedic/id-pdp-guard"
+readme = "README.md"
+keywords = ["uu-pdp", "indonesia", "healthcare", "pii", "pseudonymization"]
+categories = ["text-processing", "authentication", "encoding"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
